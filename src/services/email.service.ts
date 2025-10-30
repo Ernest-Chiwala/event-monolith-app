@@ -1,4 +1,4 @@
-﻿const nodemailer = require('nodemailer')
+﻿import nodemailer from 'nodemailer'
 
 // Create a test account first, then create transporter
 async function createEmailTransporter() {
@@ -6,9 +6,9 @@ async function createEmailTransporter() {
     // Create a test account (Ethereal provides this automatically)
     const testAccount = await nodemailer.createTestAccount()
     
-    console.log('Ethereal email created:')
-    console.log('Email:', testAccount.user)
-    console.log('Password:', testAccount.pass)
+    console.log('📧 Ethereal email created:')
+    console.log('   Email:', testAccount.user)
+    console.log('   Password:', testAccount.pass)
     
     // Create transporter using test account
     const transporter = nodemailer.createTransport({
@@ -23,7 +23,7 @@ async function createEmailTransporter() {
     
     return transporter
   } catch (error) {
-    console.log('Using fallback email config')
+    console.log('⚠️ Using fallback email config')
     // Fallback configuration
     return nodemailer.createTransport({
       host: 'smtp.ethereal.email',
@@ -37,9 +37,9 @@ async function createEmailTransporter() {
   }
 }
 
-const emailService = {
+export const emailService = {
   // Send welcome email to new users
-  sendWelcomeEmail: async (to: string, username: string) => {
+  sendWelcomeEmail: async (to, username) => {
     try {
       const transporter = await createEmailTransporter()
       
@@ -61,7 +61,7 @@ const emailService = {
         messageId: info.messageId,
         previewUrl: nodemailer.getTestMessageUrl(info)
       }
-    } catch (error: any) {
+    } catch (error) {
       console.error('❌ Email error:', error.message)
       return {
         success: false,
@@ -70,5 +70,3 @@ const emailService = {
     }
   }
 }
-
-module.exports = { emailService }
